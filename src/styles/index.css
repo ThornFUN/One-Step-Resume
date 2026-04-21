@@ -17,17 +17,50 @@
     background: white !important;
   }
 
-  .resume-preview {
+  .resume-page {
     box-shadow: none !important;
     margin: 0 !important;
-    padding: 20mm 15mm !important;
-    width: 100% !important;
-    max-width: none !important;
-    background-image: none !important;
+    page-break-after: always;
+    break-after: page;
   }
 
+  .resume-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .resume-preview {
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  .resume-preview-container {
+    overflow: visible !important;
+  }
+
+  /* 防止section被分页截断 */
   .resume-section-item {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 防止标题与内容分离 */
+  .section-title,
+  h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* 防止列表项被截断 */
+  li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 防止孤行/寡行 */
+  p {
+    orphans: 3;
+    widows: 3;
   }
 
   @page {

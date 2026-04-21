@@ -9,7 +9,7 @@ export default function SummarySection({ data }: Props) {
   return (
     <div className="mb-3">
       <SectionTitle title="自我介绍" />
-      <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">{data}</p>
+      <p className="text-sm whitespace-pre-line leading-relaxed" style={{ color: 'var(--resume-body)' }}>{data}</p>
     </div>
   )
 }

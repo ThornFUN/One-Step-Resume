@@ -13,11 +13,11 @@ export default function EducationSection({ data }: Props) {
       {data.map((edu) => (
         <div key={edu.id} className="flex items-baseline justify-between text-sm mb-1">
           <div className="flex items-baseline gap-3">
-            <span className="font-semibold text-gray-900">{edu.school}</span>
-            <span className="text-gray-700">{edu.major}</span>
-            <span className="text-gray-600">{edu.degree}</span>
+            <span className="font-semibold" style={{ color: 'var(--resume-heading)' }}>{edu.school}</span>
+            <span style={{ color: 'var(--resume-body)' }}>{edu.major}</span>
+            <span style={{ color: 'var(--resume-body)' }}>{edu.degree}</span>
           </div>
-          <span className="text-gray-500 shrink-0 ml-4">
+          <span className="shrink-0 ml-4" style={{ color: 'var(--resume-muted)' }}>
             {edu.startDate} — {edu.endDate}
           </span>
         </div>

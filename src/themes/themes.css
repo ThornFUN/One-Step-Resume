@@ -1,0 +1,61 @@
+/* Default (modern) — also serves as fallback for missing vars */
+:root,
+[data-theme="modern"] {
+  --resume-accent: #2563eb;
+  --resume-accent-light: #dbeafe;
+  --resume-accent-text: #1d4ed8;
+  --resume-heading: #111827;
+  --resume-body: #374151;
+  --resume-muted: #6b7280;
+  --resume-divider: #d1d5db;
+  --resume-tag-bg: #dbeafe;
+  --resume-tag-text: #1d4ed8;
+}
+
+[data-theme="classic"] {
+  --resume-accent: #1f2937;
+  --resume-accent-light: #f3f4f6;
+  --resume-accent-text: #111827;
+  --resume-heading: #000000;
+  --resume-body: #1f2937;
+  --resume-muted: #4b5563;
+  --resume-divider: #1f2937;
+  --resume-tag-bg: #f3f4f6;
+  --resume-tag-text: #1f2937;
+}
+
+[data-theme="creative"] {
+  --resume-accent: #7c3aed;
+  --resume-accent-light: #ede9fe;
+  --resume-accent-text: #6d28d9;
+  --resume-heading: #1e1b4b;
+  --resume-body: #3730a3;
+  --resume-muted: #6b7280;
+  --resume-divider: #c4b5fd;
+  --resume-tag-bg: #ede9fe;
+  --resume-tag-text: #6d28d9;
+}
+
+[data-theme="elegant"] {
+  --resume-accent: #065f46;
+  --resume-accent-light: #d1fae5;
+  --resume-accent-text: #047857;
+  --resume-heading: #022c22;
+  --resume-body: #064e3b;
+  --resume-muted: #6b7280;
+  --resume-divider: #6ee7b7;
+  --resume-tag-bg: #d1fae5;
+  --resume-tag-text: #047857;
+}
+
+[data-theme="fresh"] {
+  --resume-accent: #ea580c;
+  --resume-accent-light: #ffedd5;
+  --resume-accent-text: #c2410c;
+  --resume-heading: #431407;
+  --resume-body: #7c2d12;
+  --resume-muted: #6b7280;
+  --resume-divider: #fed7aa;
+  --resume-tag-bg: #ffedd5;
+  --resume-tag-text: #c2410c;
+}

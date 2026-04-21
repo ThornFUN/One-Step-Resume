@@ -9,32 +9,32 @@ export default function PersonalInfoSection({ data }: Props) {
   return (
     <div className="flex items-start justify-between mb-4">
       <div className="flex-1">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">{data.name}</h1>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm text-gray-700">
+        <h1 className="text-2xl font-bold mb-2" style={{ color: 'var(--resume-heading)' }}>{data.name}</h1>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm" style={{ color: 'var(--resume-body)' }}>
           {data.phone && (
             <div className="flex items-center gap-1.5">
-              <Phone size={13} className="text-gray-500 shrink-0" />
+              <Phone size={13} className="shrink-0" style={{ color: 'var(--resume-muted)' }} />
               <span>{data.phone}</span>
             </div>
           )}
           {data.email && (
             <div className="flex items-center gap-1.5">
-              <Mail size={13} className="text-gray-500 shrink-0" />
+              <Mail size={13} className="shrink-0" style={{ color: 'var(--resume-muted)' }} />
               <span>{data.email}</span>
             </div>
           )}
           {data.github && (
             <div className="flex items-center gap-1.5">
-              <Github size={13} className="text-gray-500 shrink-0" />
-              <a href={data.github} className="text-blue-600 hover:underline truncate">
+              <Github size={13} className="shrink-0" style={{ color: 'var(--resume-muted)' }} />
+              <a href={data.github} className="hover:underline truncate" style={{ color: 'var(--resume-accent-text)' }}>
                 {data.github}
               </a>
             </div>
           )}
           {data.zhihu && (
             <div className="flex items-center gap-1.5">
-              <BookOpen size={13} className="text-gray-500 shrink-0" />
-              <a href={data.zhihu} className="text-blue-600 hover:underline truncate">
+              <BookOpen size={13} className="shrink-0" style={{ color: 'var(--resume-muted)' }} />
+              <a href={data.zhihu} className="hover:underline truncate" style={{ color: 'var(--resume-accent-text)' }}>
                 {data.zhihu}
               </a>
             </div>
