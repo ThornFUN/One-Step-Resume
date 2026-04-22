@@ -1,14 +1,12 @@
 import { useRef, useState, useEffect } from 'react'
 import { Printer, Download, Upload } from 'lucide-react'
-import html2canvas from 'html2canvas'
-import jsPDF from 'jspdf'
 import type { ResumeData } from './types/resume'
 import type { ThemeId } from './themes'
 import { THEMES } from './themes'
 import { defaultResumeData } from './data/defaultData'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
 import EditorPanel from './components/editor/EditorPanel'
-import ResumePreview, { type ResumePreviewHandle } from './components/preview/ResumePreview'
+import ResumePreview from './components/preview/ResumePreview'
 
 const STORAGE_KEY = 'one-step-resume-data'
 
@@ -52,8 +50,7 @@ function validateExportData(parsed: unknown): parsed is ExportData {
 
 function AppContent() {
   const [resumeData, setResumeData] = useState<ResumeData>(loadData)
-  const [exporting, setExporting] = useState(false)
-  const printRef = useRef<ResumePreviewHandle>(null)
+  const [showPrintGuide, setShowPrintGuide] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { theme, setTheme } = useTheme()
 
@@ -61,42 +58,12 @@ function AppContent() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(resumeData))
   }, [resumeData])
 
-  const handlePrint = async () => {
-    const previewHandle = printRef.current
-    if (!previewHandle || exporting) return
-    setExporting(true)
-    try {
-      const scale = 3
-      const A4_WIDTH_MM = 210
-      const A4_HEIGHT_MM = 297
-      const { pageCount, getPageElement } = previewHandle
-
-      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
-
-      for (let i = 0; i < pageCount; i++) {
-        const pageElement = getPageElement(i)
-        if (!pageElement) continue
-
-        const canvas = await html2canvas(pageElement, {
-          scale,
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#ffffff',
-          width: 794,
-          height: 1123,
-        })
-
-        const imgData = canvas.toDataURL('image/png')
-        if (i > 0) pdf.addPage()
-        pdf.addImage(imgData, 'PNG', 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM)
-      }
-
-      const date = new Date().toISOString().slice(0, 10)
-      const name = resumeData.personalInfo.name || 'resume'
-      pdf.save(`resume-${name}-${date}.pdf`)
-    } finally {
-      setExporting(false)
-    }
+  const handlePrint = () => {
+    setShowPrintGuide(true)
+    setTimeout(() => {
+      window.print()
+      setShowPrintGuide(false)
+    }, 100)
   }
 
   const handleExport = () => {
@@ -174,11 +141,10 @@ function AppContent() {
             </button>
             <button
               onClick={handlePrint}
-              disabled={exporting}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 transition-colors"
             >
               <Printer size={15} />
-              {exporting ? '生成中...' : '导出 PDF'}
+              导出 PDF
             </button>
           </div>
         </div>
@@ -193,8 +159,27 @@ function AppContent() {
       </div>
 
       <div className="resume-preview-container flex-1 overflow-auto py-8">
-        <ResumePreview ref={printRef} data={resumeData} />
+        <ResumePreview data={resumeData} />
       </div>
+
+      {showPrintGuide && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 no-print">
+          <div className="bg-white rounded-lg px-8 py-6 shadow-xl max-w-md">
+            <h3 className="text-lg font-bold mb-3">导出 PDF</h3>
+            <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
+              <li>在打印对话框中，选择"另存为 PDF"</li>
+              <li>点击"保存"按钮</li>
+              <li>选择保存位置</li>
+            </ol>
+            <button
+              onClick={() => setShowPrintGuide(false)}
+              className="mt-4 w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            >
+              知道了
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

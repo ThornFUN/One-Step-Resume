@@ -12,7 +12,19 @@
       "Bash(git push *)",
       "Bash(npx tsc *)",
       "WebSearch",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(xargs grep *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:react-pdf.org)",
+      "Bash(npm list *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -L -o NotoSansSC-Regular.woff \"https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.18/files/noto-sans-sc-chinese-simplified-400-normal.woff\")",
+      "Bash(curl -L -o NotoSansSC-Bold.woff \"https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.0.18/files/noto-sans-sc-chinese-simplified-700-normal.woff\")",
+      "Bash(curl -s http://localhost:5173/src/workers/pdfWorker.ts)",
+      "Bash(curl -s \"http://localhost:5173/src/workers/workerPolyfill.ts\")",
+      "Bash(curl -s \"http://localhost:5173/src/workers/pdfWorker.ts\")",
+      "Bash(npm uninstall *)"
     ]
   }
 }
